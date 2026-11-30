@@ -81,13 +81,6 @@
   transition: color 180ms ease;
 }
 
-.header__nav-link::after {
-  content: '\2304';
-  font-size: 0.8em;
-  margin-left: 0.4em;
-  transform: translateY(-0.02em);
-}
-
 .header__nav-link:hover {
   color: var(--color-deep-teal);
 }
@@ -137,10 +130,6 @@
     display: block;
     padding: var(--space-2) var(--space-3);
     border-radius: var(--radius-md);
-  }
-
-  .header__nav-link::after {
-    margin-left: auto;
   }
 
   .header__nav-link:hover {

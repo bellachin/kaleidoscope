@@ -97,9 +97,24 @@
   line-height: 1.15;
 }
 
+.about-hero--wide .about-hero__icon--left {
+  top: 74%;
+  left: 14%;
+}
+
+.about-hero--wide .about-hero__inner {
+  /* the default 48rem container would cap the subtitle on large screens */
+  width: min(66rem, calc(100% - 2.5rem));
+}
+
+.about-hero__subtitle--wide {
+  max-width: 38em;
+}
+
 @media (max-width: 640px) {
   /* Move the lower-left icon below the text so it never sits on the subtitle */
-  .about-hero__icon--left {
+  .about-hero__icon--left,
+  .about-hero--wide .about-hero__icon--left {
     top: auto;
     bottom: 10%;
     left: 8%;

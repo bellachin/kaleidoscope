@@ -1,4 +1,5 @@
 import EventsFolder, { type EventItem } from './EventsFolder';
+import CtaLink from '@/components/buttons/CtaLink';
 import './UpcomingEvents.css';
 import hexIcon from '@/assets/events/hex-icon.png';
 import hex1 from '@/assets/events/hex-watermark-1.png';
@@ -49,13 +50,7 @@ export default function UpcomingEvents({
         </div>
 
         <div className="upcoming__action">
-          <button
-            type="button"
-            className="upcoming__cta"
-            onClick={() => window.location.assign(ctaHref)}
-          >
-            {ctaLabel} <span aria-hidden="true">→</span>
-          </button>
+          <CtaLink href={ctaHref}>{ctaLabel}</CtaLink>
         </div>
       </div>
     </section>

@@ -4,6 +4,7 @@ import './EventsFolder.css';
 import paperclip from '@/assets/events/paperclip.png';
 import tabLight from '@/assets/events/folder-tab-light.svg';
 import tabDark from '@/assets/events/folder-tab-dark.svg';
+import logo from '@/assets/kaleidoscope-logo.svg';
 
 export interface EventItem {
   id: string;
@@ -136,10 +137,19 @@ export default function EventsFolder({ events, autoplayMs = 6000 }: EventsFolder
           {events.map((e) => (
             <li key={e.id} className="folder__card">
               <img className="folder__clip" src={paperclip} alt="" aria-hidden="true" />
-              <h3 className="folder__title">{e.title}</h3>
-              <p className="folder__label">{e.description}</p>
-              <p className="folder__label">{e.dateTime}</p>
-              <p className="folder__label">{e.location}</p>
+              <div className="folder__card-heading">
+                <h3 className="folder__title">{e.title}</h3>
+                <img className="folder__card-logo" src={logo} alt="Kaleidoscope logo" />
+              </div>
+              {e.description && (
+                <p className="folder__label folder__description">{e.description}</p>
+              )}
+              <p className="folder__label folder__date">
+                <strong className="folder__label-title">Date:</strong> {e.dateTime}
+              </p>
+              <p className="folder__label">
+                <strong className="folder__label-title">Location:</strong> {e.location}
+              </p>
             </li>
           ))}
         </ul>

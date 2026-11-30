@@ -155,33 +155,10 @@
   gap: 0.9rem clamp(1.1rem, 2.2vw, 2.5rem);
 }
 
-.footer__lang {
-  border: 0;
-  background: transparent;
-  color: var(--color-brand-blue);
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  font: inherit;
-  font-size: 1.125rem;
-  cursor: pointer;
-  padding: 0;
-}
-
-.footer__chev {
-  font-size: 0.85em;
-  transform: translateY(-0.02em);
-}
-
-.footer__legal-link,
 .footer__copyright {
   color: var(--color-brand-blue);
   text-decoration: none;
   font-size: 1.125rem;
-}
-
-.footer__legal-link:hover {
-  color: var(--color-deep-teal);
 }
 
 .footer__socials {

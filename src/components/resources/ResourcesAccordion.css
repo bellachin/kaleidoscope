@@ -1,0 +1,244 @@
+.resources {
+  --color-ink: #000;
+  --color-ink-blue: color-mix(in oklab, var(--color-heading) 72%, black);
+  --color-muted: color-mix(in oklab, #000 70%, white);
+  --color-mist: color-mix(in oklab, var(--color-sky-bg) 28%, white);
+  --color-mist-soft: color-mix(in oklab, var(--color-sky-bg) 12%, white);
+
+  /* Type scale: a touch larger than the original, growing gently with the window */
+  --res-text: clamp(1rem, 0.9rem + 0.25vw, 1.125rem);
+  --res-small: clamp(0.875rem, 0.8rem + 0.2vw, 1rem);
+  --res-h3: clamp(1.3125rem, 1.15rem + 0.4vw, 1.5rem);
+  --res-h4: clamp(1.125rem, 1rem + 0.3vw, 1.25rem);
+  --res-title: clamp(1.25rem, 1.1rem + 0.35vw, 1.4375rem);
+
+  /* Sits above the hero (z-index 1) so the hexes hanging off its bottom edge
+     pass behind the buttons and cards instead of over them. */
+  position: relative;
+  z-index: 2;
+  width: min(84rem, calc(100% - 4rem));
+  margin: 0 auto;
+  padding: clamp(2.5rem, 5vw, 3.5rem) 0 clamp(4rem, 8vw, 6rem);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 4rem;
+  font-family: var(--font-heading);
+  color: var(--color-ink);
+}
+
+/* Jump list */
+.resources__jump {
+  flex: 1 1 13.75rem;
+  position: sticky;
+  top: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding-left: 1.25rem;
+  border-left: 2px solid var(--color-heading);
+}
+
+.resources__jump-title {
+  margin: 0 0 0.5rem;
+  color: var(--color-muted);
+  font-size: var(--res-small);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.resources__jump-list {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Colored block that slides behind whichever link is active */
+.resources__jump-indicator {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  border-radius: 0.5rem;
+  background: var(--color-sky-bg);
+  opacity: 0;
+  transition:
+    transform 300ms cubic-bezier(0.4, 0, 0.2, 1),
+    height 300ms cubic-bezier(0.4, 0, 0.2, 1),
+    opacity 200ms ease;
+  pointer-events: none;
+}
+
+.resources__jump-indicator.is-visible {
+  opacity: 1;
+}
+
+.resources__jump-link {
+  position: relative; /* paints above the indicator */
+  padding: 0.5rem 0.75rem;
+  color: var(--color-heading);
+  font-size: var(--res-text);
+  font-weight: 500;
+  text-decoration: none;
+  transition: color 200ms ease;
+}
+
+.resources__jump-link:hover {
+  color: var(--color-ink-blue);
+}
+
+.resources__jump-link--sub {
+  margin-left: 1.25rem;
+  padding: 0.3125rem 0.75rem;
+  font-size: var(--res-small);
+}
+
+.resources__jump-link.is-active {
+  color: var(--color-ink-blue);
+  font-weight: 700;
+}
+
+/* Accordion */
+.resources__main {
+  flex: 999 1 35rem;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.resources__toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.5rem;
+}
+
+.resources__pill {
+  min-height: 2.75rem;
+  padding: 0 1.125rem;
+  border: 1px solid var(--color-sky-panel);
+  border-radius: 999px;
+  background: var(--color-white);
+  color: var(--color-ink-blue);
+  font: inherit;
+  font-size: var(--res-small);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.resources__pill--filled {
+  background: var(--color-mist);
+}
+
+.resources__pill:hover {
+  background: var(--color-sky-panel);
+}
+
+.resources__section {
+  /* Scroll target sits clear of the top of the viewport */
+  scroll-margin-top: 1.5rem;
+  overflow: hidden;
+  border: 1px solid var(--color-sky-panel);
+  border-radius: var(--radius-lg);
+  background: var(--color-white);
+}
+
+.resources__section-heading {
+  margin: 0;
+}
+
+.resources__trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.5rem 2rem;
+  border: 0;
+  background: var(--color-white);
+  color: var(--color-ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.resources__section.is-open .resources__trigger {
+  background: var(--color-mist-soft);
+}
+
+.resources__icon {
+  flex: none;
+  width: 2.75rem;
+  height: 2.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.625rem;
+  background: var(--color-sky-bg);
+  color: var(--color-ink-blue);
+}
+
+.resources__titles {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+}
+
+.resources__title {
+  color: var(--color-heading);
+  font-size: var(--res-title);
+  font-weight: 700;
+}
+
+.resources__subtitle {
+  color: var(--color-muted);
+  font-size: var(--res-small);
+  font-weight: 400;
+}
+
+.resources__chevron {
+  flex: none;
+  color: var(--color-heading);
+  transition: transform 200ms ease;
+}
+
+.resources__section.is-open .resources__chevron {
+  transform: rotate(180deg);
+}
+
+.resources__body {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 0.5rem 2rem 2rem;
+}
+
+.resources__body[hidden] {
+  display: none;
+}
+
+@media (max-width: 56rem) {
+  .resources__jump {
+    position: static;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .resources__chevron,
+  .resources__jump-indicator,
+  .resources__jump-link {
+    transition: none;
+  }
+}
+
+/* Links in panel content use the same blue as headings (the global teal link color clashes here) */
+.resources__body a:not([class]) {
+  color: var(--color-heading);
+  font-weight: 600;
+}
+
+.resources__body a:not([class]):hover {
+  color: var(--color-ink-blue);
+}
