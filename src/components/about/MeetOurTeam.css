@@ -1,16 +1,16 @@
 .team {
-  padding: clamp(2.5rem, 5.7vw, 6rem) 0 clamp(3rem, 10.8vw, 10rem);
+  padding: clamp(3rem, 6vw, 5.5rem) 0;
   background: var(--color-sky-bg);
   font-family: var(--font-heading);
 }
 
 .team__inner {
-  width: min(1180px, calc(100% - 2.5rem));
+  width: min(1180px, calc(100% - 2 * clamp(1rem, 4vw, 2.5rem)));
   margin: 0 auto;
 }
 
 .team__heading {
-  margin: 0 0 clamp(2rem, 7vw, 5rem);
+  margin: 0 0 clamp(2rem, 5vw, 4rem);
   color: var(--color-heading);
   font-size: clamp(1.875rem, 3.2vw, 2.75rem);
   font-weight: 700;
@@ -18,28 +18,54 @@
 }
 
 .team__grid {
+  /* Four columns on desktop. Flex (not grid) so a partial last row is centered. */
+  --cols: 4;
+  --col-gap: clamp(1rem, 2vw, 2rem);
+  --photo-size: clamp(7rem, 15vw, 13.5rem);
   margin: 0;
   padding: 0;
   list-style: none;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  row-gap: clamp(2.5rem, 8vw, 7rem);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: clamp(2.25rem, 4.5vw, 3.75rem) var(--col-gap);
 }
 
 .team__member {
+  flex: 0 0 calc((100% - (var(--cols) - 1) * var(--col-gap)) / var(--cols));
+  min-width: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
 }
 
+/* Every circle is the same size; the image is cropped inside it (see `crop` in MeetOurTeam.tsx) */
 .team__photo {
-  display: block;
-  width: clamp(7rem, 18.4vw, 15rem);
+  position: relative;
+  flex: none;
+  width: min(100%, var(--photo-size));
   aspect-ratio: 1;
-  margin-bottom: clamp(1rem, 3vw, 2rem);
+  margin-bottom: clamp(0.75rem, 1.4vw, 1.125rem);
   border-radius: 50%;
+  overflow: hidden;
+  clip-path: circle(50%);
+}
+
+.team__photo-img {
+  display: block;
+  width: 100%;
+  height: 100%;
   object-fit: cover;
+}
+
+/* Width and offset come from the member's `crop`; height follows the photo's own proportions */
+.team__photo-img--cropped {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: auto;
+  max-width: none;
 }
 
 .team__photo--placeholder {
@@ -50,20 +76,40 @@
 .team__name,
 .team__role {
   margin: 0;
+  max-width: 100%;
   color: var(--color-navy);
-  font-size: clamp(1rem, 1.75vw, 1.5rem);
+  text-wrap: balance;
+  overflow-wrap: break-word; /* long titles wrap; a single long word can't overflow */
+}
+
+.team__name {
+  font-size: clamp(1rem, 1.5vw, 1.25rem);
   font-weight: 700;
-  line-height: 1.1;
+  line-height: 1.25;
+}
+
+.team__role {
+  font-size: clamp(0.9375rem, 1.25vw, 1.0625rem);
+  font-weight: 700;
+  line-height: 1.3;
 }
 
 .team__name + .team__role {
-  margin-top: var(--space-1);
+  margin-top: 0.125rem;
   font-weight: 400;
+}
+
+/* Tablet and mobile: two columns */
+@media (max-width: 900px) {
+  .team__grid {
+    --cols: 2;
+    --col-gap: var(--space-6);
+    --photo-size: clamp(7rem, 26vw, 12rem);
+  }
 }
 
 @media (max-width: 640px) {
   .team__grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: var(--space-4);
+    --col-gap: var(--space-4);
   }
 }

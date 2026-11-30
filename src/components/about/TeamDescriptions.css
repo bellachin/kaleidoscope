@@ -1,57 +1,76 @@
 .teams {
   position: relative;
   overflow: hidden;
-  padding: clamp(2.5rem, 4.2vw, 5rem) 0 clamp(3rem, 7vw, 8rem);
+  padding: clamp(3rem, 5vw, 4.5rem) 0;
   background: var(--color-white);
   font-family: var(--font-heading);
 }
 
 .teams__inner {
-  position: relative;
-  z-index: 1;
-  width: min(1180px, calc(100% - 2.5rem));
+  width: min(1100px, calc(100% - 2 * clamp(1.25rem, 5vw, 3rem)));
   margin: 0 auto;
 }
 
+.teams__header {
+  position: relative;
+  margin-bottom: clamp(1.5rem, 2.4vw, 2rem);
+}
+
 .teams__heading {
-  margin: 0 0 clamp(2rem, 8vw, 6rem);
+  margin: 0;
   color: var(--color-heading);
   font-size: clamp(1.875rem, 3.2vw, 2.75rem);
   font-weight: 700;
   text-align: center;
 }
 
+/* Two panels per row; panels in a row share the taller one's height */
 .teams__grid {
   margin: 0;
-  padding: 0 0 0 8%;
+  padding: 0;
   list-style: none;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(2.5rem, 10vw, 8rem) var(--space-8);
+  gap: clamp(1.5rem, 2vw, 1.75rem);
+}
+
+/* Informational panels: pale tint of the site's heading blue, no shadow or hover state */
+.teams__item {
+  padding: clamp(1.25rem, 2vw, 1.5rem);
+  border-radius: 12px;
+  background: color-mix(in oklab, var(--color-heading) 7%, var(--color-white));
 }
 
 .teams__name {
-  margin: 0 0 var(--space-3);
+  margin: 0 0 0.9375rem;
   color: var(--color-heading);
-  font-size: clamp(1.75rem, 3.6vw, 3.5rem);
+  text-align: center;
+  font-size: clamp(1.25rem, 1.7vw, 1.5rem);
   font-weight: 700;
-  line-height: 1.15;
+  line-height: 1.25;
 }
 
 .teams__description {
   margin: 0;
-  max-width: 28rem;
   color: #000;
-  font-size: clamp(1rem, 1.8vw, 1.375rem);
-  line-height: 1.4;
+  font-size: 1.125rem;
+  line-height: 1.55;
+  text-align: left;
 }
 
-/* Bold hex icon with its lighter watermark up and to the right (Figma: bottom-right cell) */
-.teams__corner {
+/*
+ * Bold hex icon with its lighter watermark up and to the right, beside the centered heading.
+ * The watermark reaches ~0.75x the icon size past its right edge, so the pair is inset by
+ * that much to end at the grid's right edge. Hidden on narrow screens where it would crowd
+ * the heading.
+ */
+.teams__decor {
+  --decor-size: clamp(56px, 5.5vw, 72px);
   position: absolute;
-  right: 12.4%;
-  bottom: 1.3vw;
-  width: clamp(72px, 16vw, 300px);
+  top: 50%;
+  right: calc(var(--decor-size) * 0.75);
+  width: var(--decor-size);
+  translate: 0 -62%; /* sits slightly high so it stays well clear of the panels below */
   pointer-events: none;
 }
 
@@ -73,14 +92,21 @@
   width: 100%;
 }
 
-@media (max-width: 640px) {
-  .teams {
-    /* reserve room under the list for the corner icon */
-    padding-bottom: calc(clamp(72px, 16vw, 300px) + var(--space-12));
+@media (max-width: 900px) {
+  .teams__description {
+    font-size: 1.0625rem;
   }
+}
 
+@media (max-width: 760px) {
+  .teams__decor {
+    display: none;
+  }
+}
+
+/* Phones: one column */
+@media (max-width: 640px) {
   .teams__grid {
     grid-template-columns: minmax(0, 1fr);
-    padding-left: 0;
   }
 }
