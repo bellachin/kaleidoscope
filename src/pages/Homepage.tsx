@@ -8,6 +8,8 @@ import wiseLogo from '@/assets/clubs/wise.svg';
 import offerPhoto from '@/assets/what_we_offer.svg';
 import { EVENTS_FUND_REQUEST_FORM_URL } from '@/lib/links';
 import UpcomingEvents from '@/components/events/UpcomingEvents';
+import { formatWhen, upcomingEvents } from '@/lib/events';
+import { useEvents } from '@/hooks/useEvents';
 import WhatIsKaleidoscope from '@/components/about/WhatIsKaleidoscope';
 import OurMission from '@/components/about/OurMission';
 import WhatWeOffer from '@/components/about/WhatWeOffer';
@@ -23,19 +25,19 @@ const upcoming = {
   description:
     'Join us for our next events — open to all undergrads. Discover what Kaleidoscope and Khoury clubs are hosting on campus and find your community!',
   ctaLabel: 'Events Calendar',
-  ctaHref: '#',
+  ctaHref: '/events',
 };
 
-const events = [
-  {
-    id: 'kaleidoscope-club-council',
-    title: 'Kaleidoscope Club Council',
-    description:
-      'Our final council of the year for Khoury clubs to connect, share updates, and collaborate. Guest speakers will join us.',
-    dateTime: 'December 2nd, 2026',
-    location: 'Khoury-366WVH Symposium Room',
-  },
-];
+// const events = [
+//   {
+//     id: 'kaleidoscope-club-council',
+//     title: 'Kaleidoscope Club Council',
+//     description:
+//       'Our final council of the year for Khoury clubs to connect, share updates, and collaborate. Guest speakers will join us.',
+//     dateTime: 'December 2nd, 2026',
+//     location: 'Khoury-366WVH Symposium Room',
+//   },
+// ];
 
 const about = {
   heading: 'What is Kaleidoscope?',
@@ -170,6 +172,14 @@ const forms = {
 // } as const;
 
 export default function Homepage() {
+  // Next 6 events, live from Notion (see src/hooks/useEvents.ts).
+  const events = upcomingEvents(useEvents().events, 6).map((e) => ({
+    id: e.id,
+    title: e.title,
+    description: e.description ?? e.calendar,
+    dateTime: formatWhen(e),
+    location: e.location ?? '',
+  }));
   return (
     <main>
       <UpcomingEvents {...upcoming} events={events} />

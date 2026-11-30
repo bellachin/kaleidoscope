@@ -1,0 +1,87 @@
+{
+  "generated": "2026-11-30T17:55:46.135Z",
+  "semester": {
+    "name": "Fall 2026",
+    "start": "2026-09-01",
+    "end": "2026-12-20"
+  },
+  "events": [
+    {
+      "id": "3cede33c-c3a2-8026-9a9b-d50f02c992e1",
+      "title": "Club Fair Fall 2026",
+      "start": "2026-09-09",
+      "end": "2026-09-09",
+      "startTime": null,
+      "endTime": null,
+      "calendar": "Kaleidoscope Events"
+    },
+    {
+      "id": "3cede33c-c3a2-803c-a609-ea1b06f9ad1c",
+      "title": "Club Council September 2026",
+      "start": "2026-09-29",
+      "end": "2026-09-29",
+      "startTime": null,
+      "endTime": null,
+      "calendar": "Kaleidoscope Events"
+    },
+    {
+      "id": "3f8de33c-c3a2-81da-b307-df96272abb84",
+      "title": "FirstByte, Oasis - October 19, 2026",
+      "start": "2026-10-19",
+      "end": "2026-10-19",
+      "startTime": "19:00",
+      "endTime": null,
+      "calendar": "Club Events",
+      "location": "HA 012"
+    },
+    {
+      "id": "3fcde33c-c3a2-81cd-b7ae-def07ec312aa",
+      "title": "Northeastern University Association Computing Machinery, Rev, Artificial Intelligence Club, Disrupt: The FinTech Initiative, FirstByte, Northeastern Blockchain Organization, NU Security Club - November 7, 2026",
+      "start": "2026-11-07",
+      "end": "2026-11-07",
+      "startTime": "09:00",
+      "endTime": null,
+      "calendar": "Club Events",
+      "location": "300 Mass Ave, Curry Student Center"
+    },
+    {
+      "id": "402de33c-c3a2-810f-8e6d-cfc52ae72fc3",
+      "title": "Code4Community, Sandbox - November 8, 2026",
+      "start": "2026-11-08",
+      "end": "2026-11-08",
+      "startTime": "14:30",
+      "endTime": null,
+      "calendar": "Club Events",
+      "location": "East Village 024"
+    },
+    {
+      "id": "3cede33c-c3a2-80ec-9c38-e8ed765711e3",
+      "title": "Club Council December 2026",
+      "start": "2026-12-01",
+      "end": "2026-12-01",
+      "startTime": null,
+      "endTime": null,
+      "calendar": "Kaleidoscope Events"
+    },
+    {
+      "id": "41ede33c-c3a2-81dd-80d6-ef3aff7187b6",
+      "title": "Oasis, Sandbox - December 3, 2026",
+      "start": "2026-12-03",
+      "end": "2026-12-03",
+      "startTime": "18:00",
+      "endTime": null,
+      "calendar": "Club Events",
+      "location": "Dodge Hall 050"
+    },
+    {
+      "id": "411de33c-c3a2-8180-83ef-e0952ef1d69b",
+      "title": "Code4Community - December 6, 2026",
+      "start": "2026-12-06",
+      "end": "2026-12-06",
+      "startTime": "12:00",
+      "endTime": null,
+      "calendar": "Club Events",
+      "location": "Curry Ballroom"
+    }
+  ]
+}
