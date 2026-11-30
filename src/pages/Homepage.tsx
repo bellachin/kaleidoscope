@@ -41,7 +41,7 @@ const about = {
   heading: 'What is Kaleidoscope?',
   body: 'Kaleidoscope is a student-led initiative supported by the Khoury dean’s office, dedicated to strengthening collaboration and communication between Khoury undergraduate student clubs and the broader university community. Founded in 2023, Kaleidoscope aims to empower clubs by offering access to Khoury resources, including funding, promotional support, and equitable institutional backing.',
   ctaLabel: 'Join Us',
-  ctaHref: '#',
+  ctaHref: '/about',
 };
 
 const mission = {
