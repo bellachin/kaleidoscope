@@ -1,0 +1,29 @@
+/* Same blue section treatment as Meet Our Team */
+.positions {
+  padding: clamp(3rem, 6vw, 4.5rem) 0;
+  background: var(--color-sky-bg);
+  font-family: var(--font-heading);
+}
+
+.positions__inner {
+  width: min(1180px, calc(100% - 2.5rem));
+  margin: 0 auto;
+  text-align: center;
+}
+
+.positions__heading {
+  margin: 0 0 var(--space-3);
+  color: var(--color-heading);
+  font-size: clamp(1.875rem, 3.2vw, 2.75rem);
+  font-weight: 700;
+}
+
+/* Navy on --color-sky-bg, matching the Meet Our Team labels (WCAG AA) */
+.positions__message {
+  max-width: 38rem;
+  margin: 0 auto;
+  text-wrap: pretty;
+  color: var(--color-navy);
+  font-size: clamp(1.0625rem, 1.4vw, 1.25rem);
+  line-height: 1.6;
+}

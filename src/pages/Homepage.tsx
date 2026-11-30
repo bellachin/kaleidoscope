@@ -6,6 +6,7 @@ import sandboxLogo from '@/assets/clubs/sandbox.svg';
 import scoutLogo from '@/assets/clubs/scout.svg';
 import wiseLogo from '@/assets/clubs/wise.svg';
 import offerPhoto from '@/assets/what_we_offer.svg';
+import { EVENTS_FUND_REQUEST_FORM_URL } from '@/lib/links';
 import UpcomingEvents from '@/components/events/UpcomingEvents';
 import { formatWhen, upcomingEvents } from '@/lib/events';
 import { useEvents } from '@/hooks/useEvents';
@@ -27,11 +28,22 @@ const upcoming = {
   ctaHref: '/events',
 };
 
+const events = [
+  {
+    id: 'kaleidoscope-club-council',
+    title: 'Kaleidoscope Club Council',
+    description:
+      'Our final council of the year for Khoury clubs to connect, share updates, and collaborate. Guest speakers will join us.',
+    dateTime: 'December 2nd, 2026',
+    location: 'Khoury-366WVH Symposium Room',
+  },
+];
+
 const about = {
   heading: 'What is Kaleidoscope?',
   body: 'Kaleidoscope is a student-led initiative supported by the Khoury dean’s office, dedicated to strengthening collaboration and communication between Khoury undergraduate student clubs and the broader university community. Founded in 2023, Kaleidoscope aims to empower clubs by offering access to Khoury resources, including funding, promotional support, and equitable institutional backing.',
   ctaLabel: 'Join Us',
-  ctaHref: '#',
+  ctaHref: '/about',
 };
 
 const mission = {
@@ -127,7 +139,7 @@ const forms = {
         'Within 21 days, submit an impact summary, actual expenses and 3–5 pictures',
       ],
       ctaLabel: 'Fill out form',
-      ctaHref: 'https://khoury-kaleidoscope.notion.site/2f0de33cc3a28154811ade61e308a199?pvs=105',
+      ctaHref: EVENTS_FUND_REQUEST_FORM_URL,
       featured: true,
     },
     {

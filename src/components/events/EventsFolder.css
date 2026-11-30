@@ -14,7 +14,6 @@
   height: auto;
   margin-right: -2%;
 }
-
 .folder__panel {
   padding: clamp(var(--space-2), 3vw, var(--space-6));
   border-radius: var(--radius-lg) var(--radius-lg) 2rem 2rem;
@@ -75,6 +74,23 @@
   color: var(--color-blue-heading);
 }
 
+.folder__card-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.folder__card-heading .folder__title {
+  min-width: 0;
+}
+
+.folder__card-logo {
+  flex: 0 0 auto;
+  width: clamp(2rem, 5vw, 3.5rem);
+  height: auto;
+}
+
 .folder__label {
   margin: 0 0 var(--space-1);
   font-family: var(--font-heading);
@@ -82,14 +98,22 @@
   font-weight: 700;
   color: #6b7a90;
 }
-/* Description fills the space; date and location sit at the bottom (as in Figma) */
-.folder__label:nth-of-type(2) {
+
+.folder__description {
+  font-weight: 400;
+}
+
+.folder__label-title {
+  color: var(--color-blue-heading);
+}
+
+/* Date and location sit at the bottom (as in Figma). */
+.folder__date {
   margin-top: auto;
 }
 
 @media (min-width: 768px) {
   .folder__card {
-    flex-basis: calc((100% - var(--space-3)) / 2);
     min-height: 15rem;
   }
 }
@@ -100,7 +124,7 @@
     max-width: 20rem;
     margin-inline: auto;
   }
-  .folder__label:first-of-type {
+  .folder__description {
     display: -webkit-box;
     -webkit-line-clamp: 2;
     -webkit-box-orient: vertical;
