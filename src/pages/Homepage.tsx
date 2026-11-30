@@ -28,16 +28,16 @@ const upcoming = {
   ctaHref: '/events',
 };
 
-const events = [
-  {
-    id: 'kaleidoscope-club-council',
-    title: 'Kaleidoscope Club Council',
-    description:
-      'Our final council of the year for Khoury clubs to connect, share updates, and collaborate. Guest speakers will join us.',
-    dateTime: 'December 2nd, 2026',
-    location: 'Khoury-366WVH Symposium Room',
-  },
-];
+// const events = [
+//   {
+//     id: 'kaleidoscope-club-council',
+//     title: 'Kaleidoscope Club Council',
+//     description:
+//       'Our final council of the year for Khoury clubs to connect, share updates, and collaborate. Guest speakers will join us.',
+//     dateTime: 'December 2nd, 2026',
+//     location: 'Khoury-366WVH Symposium Room',
+//   },
+// ];
 
 const about = {
   heading: 'What is Kaleidoscope?',
