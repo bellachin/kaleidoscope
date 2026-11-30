@@ -1,98 +1,87 @@
 {
-  "generated": null,
-  "sample": true,
-  "semester": { "name": "Fall 2026", "start": "2026-09-01", "end": "2026-12-31" },
+  "generated": "2026-11-30T17:55:46.135Z",
+  "semester": {
+    "name": "Fall 2026",
+    "start": "2026-09-01",
+    "end": "2026-12-20"
+  },
   "events": [
     {
-      "id": "s1",
-      "title": "Kaleidoscope Kickoff",
-      "start": "2026-09-10",
-      "end": "2026-09-10",
-      "startTime": "18:00",
-      "endTime": "20:00",
-      "calendar": "Kaleidoscope Events",
-      "location": "Curry Student Center",
-      "description": "Meet Khoury clubs and the Kaleidoscope team."
+      "id": "3cede33c-c3a2-8026-9a9b-d50f02c992e1",
+      "title": "Club Fair Fall 2026",
+      "start": "2026-09-09",
+      "end": "2026-09-09",
+      "startTime": null,
+      "endTime": null,
+      "calendar": "Kaleidoscope Events"
     },
     {
-      "id": "s2",
-      "title": "Club Leader Roundtable",
-      "start": "2026-10-01",
-      "end": "2026-10-01",
-      "startTime": "17:30",
-      "endTime": "19:00",
-      "calendar": "Kaleidoscope Events",
-      "location": "ISEC 102"
+      "id": "3cede33c-c3a2-803c-a609-ea1b06f9ad1c",
+      "title": "Club Council September 2026",
+      "start": "2026-09-29",
+      "end": "2026-09-29",
+      "startTime": null,
+      "endTime": null,
+      "calendar": "Kaleidoscope Events"
     },
     {
-      "id": "s3",
-      "title": "Sandbox - Demo Night",
-      "start": "2026-11-05",
-      "end": "2026-11-05",
+      "id": "3f8de33c-c3a2-81da-b307-df96272abb84",
+      "title": "FirstByte, Oasis - October 19, 2026",
+      "start": "2026-10-19",
+      "end": "2026-10-19",
       "startTime": "19:00",
-      "endTime": "21:00",
+      "endTime": null,
       "calendar": "Club Events",
-      "location": "West Village H"
+      "location": "HA 012"
     },
     {
-      "id": "s4",
-      "title": "C4C & Scout - Design Jam",
-      "start": "2026-11-18",
-      "end": "2026-11-18",
-      "startTime": "18:00",
-      "endTime": "20:00",
+      "id": "3fcde33c-c3a2-81cd-b7ae-def07ec312aa",
+      "title": "Northeastern University Association Computing Machinery, Rev, Artificial Intelligence Club, Disrupt: The FinTech Initiative, FirstByte, Northeastern Blockchain Organization, NU Security Club - November 7, 2026",
+      "start": "2026-11-07",
+      "end": "2026-11-07",
+      "startTime": "09:00",
+      "endTime": null,
       "calendar": "Club Events",
-      "location": "Snell Library"
+      "location": "300 Mass Ave, Curry Student Center"
     },
     {
-      "id": "s5",
-      "title": "WISE - Resume Workshop",
-      "start": "2026-11-24",
-      "end": "2026-11-24",
-      "startTime": "18:30",
-      "endTime": "19:30",
+      "id": "402de33c-c3a2-810f-8e6d-cfc52ae72fc3",
+      "title": "Code4Community, Sandbox - November 8, 2026",
+      "start": "2026-11-08",
+      "end": "2026-11-08",
+      "startTime": "14:30",
+      "endTime": null,
       "calendar": "Club Events",
-      "location": "Richards Hall"
+      "location": "East Village 024"
     },
     {
-      "id": "s6",
-      "title": "Generate - Project Showcase",
-      "start": "2026-12-02",
-      "end": "2026-12-02",
-      "startTime": "17:00",
-      "endTime": "19:00",
-      "calendar": "Club Events",
-      "location": "EXP 610"
+      "id": "3cede33c-c3a2-80ec-9c38-e8ed765711e3",
+      "title": "Club Council December 2026",
+      "start": "2026-12-01",
+      "end": "2026-12-01",
+      "startTime": null,
+      "endTime": null,
+      "calendar": "Kaleidoscope Events"
     },
     {
-      "id": "s7",
-      "title": "Disrupt - Fintech Panel",
+      "id": "41ede33c-c3a2-81dd-80d6-ef3aff7187b6",
+      "title": "Oasis, Sandbox - December 3, 2026",
       "start": "2026-12-03",
       "end": "2026-12-03",
       "startTime": "18:00",
-      "endTime": "19:30",
+      "endTime": null,
       "calendar": "Club Events",
-      "location": "ISEC 140"
+      "location": "Dodge Hall 050"
     },
     {
-      "id": "s8",
-      "title": "Hackathon Weekend",
-      "start": "2026-12-05",
+      "id": "411de33c-c3a2-8180-83ef-e0952ef1d69b",
+      "title": "Code4Community - December 6, 2026",
+      "start": "2026-12-06",
       "end": "2026-12-06",
-      "startTime": "10:00",
-      "endTime": "17:00",
-      "calendar": "Kaleidoscope Events",
-      "location": "Curry Student Center"
-    },
-    {
-      "id": "s9",
-      "title": "End-of-Semester Social",
-      "start": "2026-12-10",
-      "end": "2026-12-10",
-      "startTime": "18:00",
-      "endTime": "21:00",
-      "calendar": "Kaleidoscope Events",
-      "location": "Afterhours"
+      "startTime": "12:00",
+      "endTime": null,
+      "calendar": "Club Events",
+      "location": "Curry Ballroom"
     }
   ]
 }

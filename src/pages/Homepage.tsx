@@ -8,6 +8,7 @@ import wiseLogo from '@/assets/clubs/wise.svg';
 import offerPhoto from '@/assets/what_we_offer.svg';
 import UpcomingEvents from '@/components/events/UpcomingEvents';
 import { formatWhen, upcomingEvents } from '@/lib/events';
+import { useEvents } from '@/hooks/useEvents';
 import WhatIsKaleidoscope from '@/components/about/WhatIsKaleidoscope';
 import OurMission from '@/components/about/OurMission';
 import WhatWeOffer from '@/components/about/WhatWeOffer';
@@ -25,15 +26,6 @@ const upcoming = {
   ctaLabel: 'Events Calendar',
   ctaHref: '/events',
 };
-
-// Next 6 events from src/data/events.json (synced from Notion by `npm run events`).
-const events = upcomingEvents(6).map((e) => ({
-  id: e.id,
-  title: e.title,
-  description: e.description ?? e.calendar,
-  dateTime: formatWhen(e),
-  location: e.location ?? '',
-}));
 
 const about = {
   heading: 'What is Kaleidoscope?',
@@ -75,7 +67,7 @@ const offer = {
       id: 'promotion',
       label: 'Promotion & Visibility',
       description:
-        "Get your club and its events in front of the Khoury community through promotional opportunities, club spotlights, social media, newsletters, and campus-wide events.",
+        'Get your club and its events in front of the Khoury community through promotional opportunities, club spotlights, social media, newsletters, and campus-wide events.',
     },
     {
       id: 'resources',
@@ -168,6 +160,14 @@ const forms = {
 // } as const;
 
 export default function Homepage() {
+  // Next 6 events, live from Notion (see src/hooks/useEvents.ts).
+  const events = upcomingEvents(useEvents().events, 6).map((e) => ({
+    id: e.id,
+    title: e.title,
+    description: e.description ?? e.calendar,
+    dateTime: formatWhen(e),
+    location: e.location ?? '',
+  }));
   return (
     <main>
       <UpcomingEvents {...upcoming} events={events} />

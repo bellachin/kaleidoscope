@@ -32,6 +32,7 @@ export interface EventsData {
   events: CalendarEvent[];
 }
 
+/** Snapshot bundled at build time; useEvents() replaces it with live data. */
 export const eventsData = data as EventsData;
 
 const pad = (n: number) => String(n).padStart(2, '0');
@@ -72,8 +73,8 @@ export function formatWhen(e: CalendarEvent) {
 }
 
 /** Events that haven't ended yet, soonest first. */
-export function upcomingEvents(limit: number, today = ymd(new Date())) {
-  return eventsData.events
+export function upcomingEvents(events: CalendarEvent[], limit: number, today = ymd(new Date())) {
+  return events
     .filter((e) => e.end >= today)
     .sort((a, b) => (a.start + (a.startTime ?? '')).localeCompare(b.start + (b.startTime ?? '')))
     .slice(0, limit);

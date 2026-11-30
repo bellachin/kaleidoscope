@@ -7,15 +7,29 @@
 ## How it works
 
 ```
-Notion databases ──(npm run events, uses NOTION_API_KEY)──> src/data/events.json ──> React site
+                         ┌── GET /api/events (live, cached 30s) ──┐
+Notion databases ──(NOTION_API_KEY, server only)──┤                                        ├──> React site
+                         └── npm run events ──> src/data/events.json (bundled snapshot) ──┘
 ```
 
 - The site **never calls Notion from the browser**. Notion's API blocks browser requests (CORS), and
   anything in the frontend bundle is public, so the token would leak.
-- Instead, `scripts/fetch-notion-events.mjs` runs on a laptop (or in CI), pulls events, and writes
-  `src/data/events.json`. The site imports that file at build time.
-- Events show up on the site after someone runs `npm run events`, commits the JSON, and redeploys.
-- Until then, `events.json` holds **sample events** and the page says so.
+- **Live data:** `server/notion-events.mjs` holds the Notion logic. Its `createEventsHandler()` serves
+  `GET /api/events`:
+  - `npm run dev` / `npm run preview`: served by a Vite plugin in `vite.config.ts`, reading
+    `NOTION_API_KEY` from `.env`.
+  - Production: `api/events.mjs` is a Vercel serverless function. Other hosts (Netlify, Cloudflare)
+    can reuse the same Web-standard handler (see the comment in that file). Set `NOTION_API_KEY` in
+    the host's environment settings.
+  - Responses are cached for 30 seconds, and concurrent requests share one Notion pull, so traffic
+    doesn't hit Notion's rate limit. If Notion fails or a source can't be read, the last good result
+    is served instead of a half-empty calendar.
+- **In the browser:** `src/hooks/useEvents.ts` renders the bundled snapshot right away, then swaps in
+  `/api/events` data. It re-checks every 60 seconds while the tab is visible, and again when the tab
+  regains focus. A Notion edit shows up on open pages within about a minute, with no redeploy.
+- **Fallback:** if `/api/events` is unavailable (no key set, a static-only host, offline), the site
+  keeps showing `src/data/events.json`. Refresh that with `npm run events` before a deploy so the
+  fallback isn't stale. It holds **sample events** until the first sync.
 
 What the script pulls (same logic as the Python script the Kaleidoscope team shared):
 
@@ -48,28 +62,24 @@ What the script pulls (same logic as the Python script the Kaleidoscope team sha
 5. **Check the column names** against the constants at the top of the script: `Date`, `Event Date`,
    `Status`, `Type`, `Current Semester`, plus `Location` / `Description`. Rename the constants in the
    script if Notion uses different names. Don't rename the Notion columns.
-6. **Decide how it stays fresh**, then report back:
-   - **A. Manual (enough for Dec 4):** someone runs `npm run events` and commits the JSON when events
-     change.
-   - **B. Scheduled GitHub Action (stretch):** a daily workflow runs the script with the token stored
-     as a repo secret, then commits the JSON. This depends on where the site is hosted, because the
-     host has to redeploy on push.
-   - **C. Serverless function (out of scope):** live data, but it needs a backend or host functions.
+6. **Check live mode:** with `.env` set, `npm run dev`, open `/events`, edit an event in Notion,
+   and within about a minute the calendar updates and the footer says "Live from Notion".
+7. **Production:** set `NOTION_API_KEY` in the host's environment variables. If the host isn't
+   Vercel, port `api/events.mjs` (a few lines).
 
 **Never** commit `.env` (it's already gitignored) or name the variable `VITE_NOTION_API_KEY`. Vite
 puts every `VITE_` variable into the public JavaScript.
 
 ## Scope for Dec 4
 
-**Feasible.** The fetch script, calendar UI, route, and homepage wiring are already built and pass
+**Feasible.** The live endpoint, fetch script, calendar UI, route, and homepage wiring are already built and pass
 typecheck, lint and build. What's left is mostly access and config, not code:
 
 | Task                                    | Est.    | Risk                                     |
 | --------------------------------------- | ------- | ---------------------------------------- |
 | Token + connect integration (steps 1–3) | < 1 hr  | **Blocked if no workspace admin access** |
 | First real sync + fix column names      | 1–2 hrs | Low                                      |
-| Option A refresh process                | minutes | Low                                      |
-| Option B GitHub Action                  | 2–3 hrs | Medium (depends on hosting)              |
+| Live `/api/events` on the host          | < 1 hr  | Medium (depends on hosting)              |
 
 The Python script's no-key "public pages" mode uses Notion's undocumented internal API
 (`/api/v3`), which can break without notice. It was intentionally **not** ported.
