@@ -6,6 +6,7 @@ import sandboxLogo from '@/assets/clubs/sandbox.svg';
 import scoutLogo from '@/assets/clubs/scout.svg';
 import wiseLogo from '@/assets/clubs/wise.svg';
 import offerPhoto from '@/assets/what_we_offer.svg';
+import { EVENTS_FUND_REQUEST_FORM_URL } from '@/lib/links';
 import UpcomingEvents from '@/components/events/UpcomingEvents';
 import WhatIsKaleidoscope from '@/components/about/WhatIsKaleidoscope';
 import OurMission from '@/components/about/OurMission';
@@ -25,13 +26,16 @@ const upcoming = {
   ctaHref: '#',
 };
 
-const events = [1, 2, 3, 4, 5, 6].map((n) => ({
-  id: String(n),
-  title: 'Event Title',
-  description: 'Description',
-  dateTime: 'Date / Time',
-  location: 'Location',
-}));
+const events = [
+  {
+    id: 'kaleidoscope-club-council',
+    title: 'Kaleidoscope Club Council',
+    description:
+      'Our final council of the year for Khoury clubs to connect, share updates, and collaborate. Guest speakers will join us.',
+    dateTime: 'December 2nd, 2026',
+    location: 'Khoury-366WVH Symposium Room',
+  },
+];
 
 const about = {
   heading: 'What is Kaleidoscope?',
@@ -73,7 +77,7 @@ const offer = {
       id: 'promotion',
       label: 'Promotion & Visibility',
       description:
-        "Get your club and its events in front of the Khoury community through promotional opportunities, club spotlights, social media, newsletters, and campus-wide events.",
+        'Get your club and its events in front of the Khoury community through promotional opportunities, club spotlights, social media, newsletters, and campus-wide events.',
     },
     {
       id: 'resources',
@@ -133,7 +137,7 @@ const forms = {
         'Within 21 days, submit an impact summary, actual expenses and 3–5 pictures',
       ],
       ctaLabel: 'Fill out form',
-      ctaHref: 'https://khoury-kaleidoscope.notion.site/2f0de33cc3a28154811ade61e308a199?pvs=105',
+      ctaHref: EVENTS_FUND_REQUEST_FORM_URL,
       featured: true,
     },
     {

@@ -48,7 +48,7 @@
   margin: 0 0 var(--space-8);
   max-width: 32rem;
   color: #000;
-  font-size: 1.125rem;
+  font-size: clamp(1rem, 2vw, 1.5rem);
   line-height: 1.5;
 }
 

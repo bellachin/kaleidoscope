@@ -8,11 +8,16 @@ import './AboutHero.css';
 type AboutHeroProps = {
   heading: string;
   subtitle: string;
+  /** Lets a long subtitle run wider before wrapping. */
+  wide?: boolean;
 };
 
-export default function AboutHero({ heading, subtitle }: AboutHeroProps) {
+export default function AboutHero({ heading, subtitle, wide }: AboutHeroProps) {
   return (
-    <section className="about-hero" aria-labelledby="about-hero-heading">
+    <section
+      className={`about-hero${wide ? ' about-hero--wide' : ''}`}
+      aria-labelledby="about-hero-heading"
+    >
       <div className="about-hero__decor" aria-hidden="true">
         <img className="about-hero__wave" src={waveLines} alt="" />
         <img className="about-hero__hex about-hero__hex--top" src={hex2} alt="" />
@@ -29,7 +34,9 @@ export default function AboutHero({ heading, subtitle }: AboutHeroProps) {
         <h1 id="about-hero-heading" className="about-hero__heading">
           {heading}
         </h1>
-        <p className="about-hero__subtitle">{subtitle}</p>
+        <p className={`about-hero__subtitle${wide ? ' about-hero__subtitle--wide' : ''}`}>
+          {subtitle}
+        </p>
       </div>
     </section>
   );

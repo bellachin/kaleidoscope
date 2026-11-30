@@ -2,6 +2,8 @@
 
 A website built with **TypeScript**, **React**, **CSS**, and **Vite**, with **Sanity CMS** planned for content.
 
+Authors: Anna Hall, Bella Chin, Maanya Jagannathan, Janet Lim
+
 ## Setup
 
 Requires Node 20+ (see `.nvmrc`).
